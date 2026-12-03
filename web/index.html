@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0D8061">
+  <meta name="description" content="Học từ vựng, luyện phát âm và trò chuyện tiếng Anh cùng Capy. Từng bước nhỏ, tự tin hơn mỗi ngày.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="CapyLingo">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <title>CapyLingo · Thêm một từ, mở một thế giới</title>
+  <style>
+    html,body{margin:0;background:#F4F7FC;color:#182A45;height:100%;}
+    #loading{position:fixed;inset:0;display:grid;place-content:center;text-align:center;font:600 15px system-ui,sans-serif;gap:20px;}
+    #loading strong{font-size:32px;letter-spacing:-1.5px;}
+    #loading span{color:#66756C;font-size:13px;}
+    .track{width:120px;height:4px;margin:auto;background:#E2E7DE;overflow:hidden;border-radius:4px;}
+    .track:after{content:'';display:block;width:50%;height:100%;background:#0D8061;animation:loading 1.2s ease-in-out infinite alternate;}
+    @keyframes loading{to{transform:translateX(100%)}}
+    @media(prefers-reduced-motion:reduce){.track:after{animation:none}}
+  </style>
+</head>
+<body>
+  <div id="loading" role="status"><strong>capylingo</strong><span>Đang chuẩn bị hành trình của bạn…</span><div class="track"></div></div>
+  <script>window.addEventListener('flutter-first-frame',function(){document.getElementById('loading')?.remove();});</script>
+  <script src="realtime_voice.js"></script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
